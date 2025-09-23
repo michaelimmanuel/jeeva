@@ -8,8 +8,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-title: var(--font-myfont);
+  --font-body: var(--font-sans);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -18,9 +18,23 @@
     --foreground: #ededed;
   }
 }
-
+  
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+@utility text-gradient {
+    background: linear-gradient(to bottom, #1B1833, #8D0B41);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.img-grow {
+  transform-origin: center center; /* Force scaling from center */
+}
+
+.subtitle {
+  text-shadow: 0 2px 10px rgba(0,0,0,0.4);
 }

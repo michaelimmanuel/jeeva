@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import LocalFont from "next/font/local";
 import "./globals.css";
+import SmoothScroll from "@/components/SmoothScroll";
+import WelcomeScreen from "@/components/WelcomeScreen";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const myFont = LocalFont({
+  src: "./fonts/elegant.otf",
+  variable: "--font-myfont",
 });
 
 export const metadata: Metadata = {
@@ -25,8 +23,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${myFont.variable} antialiased`}
       >
+        <SmoothScroll />
+        {/* <WelcomeScreen /> */}
         {children}
       </body>
     </html>
